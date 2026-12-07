@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090F"/>
+      <stop offset="45%" stop-color="#DB2777"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#DB2777" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+  <circle cx="161" cy="259" r="112" fill="url(#glow)"/>
+  <circle cx="200" cy="175" r="95" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <circle cx="200" cy="175" r="56" fill="rgba(9,9,15,0.45)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+  <circle cx="200" cy="175" r="14" fill="#22D3EE"/>
+  <rect x="44" y="276" width="10" height="48" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="66" y="262" width="10" height="77" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="88" y="285" width="10" height="31" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="110" y="270" width="10" height="60" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="132" y="256" width="10" height="89" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="154" y="279" width="10" height="43" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="176" y="264" width="10" height="72" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="198" y="287" width="10" height="26" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="220" y="273" width="10" height="55" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="242" y="258" width="10" height="84" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="264" y="281" width="10" height="38" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="286" y="267" width="10" height="67" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="308" y="252" width="10" height="96" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="330" y="275" width="10" height="50" rx="5" fill="rgba(255,255,255,0.22)"/>
+  <rect x="24" y="24" width="110" height="28" rx="14" fill="rgba(9,9,15,0.55)" stroke="rgba(255,255,255,0.2)"/>
+  <text x="79" y="42" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#F8FAFC" text-anchor="middle" letter-spacing="1.2">PLAYLIST</text>
+  <text x="200" y="348" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Seoul &amp; Pop Anthems</text>
+  <text x="200" y="373" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,0.8)" text-anchor="middle">Bright Synth &amp; K-Pop</text>
+</svg>

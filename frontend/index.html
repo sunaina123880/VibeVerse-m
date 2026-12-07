@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeVerse — Your Music. Your Mood. Your Universe.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+        <!-- Left Navigation Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wave-square"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">VIBEVERSE</span>
+                    <span class="brand-tagline">Your Music. Your Mood. Your Universe.</span>
+                </div>
+                <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main Navigation">
+                <button class="nav-item active" data-page="home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" data-page="discover">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Discover</span>
+                </button>
+                <button class="nav-item" data-page="library">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Music Library</span>
+                </button>
+                <button class="nav-item" data-page="playlists">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>My Playlists</span>
+                </button>
+                <button class="nav-item" data-page="favourites">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favourites</span>
+                </button>
+                <button class="nav-item" data-page="recent">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Recently Played</span>
+                </button>
+                <button class="nav-item" data-page="player">
+                    <i class="fa-solid fa-compact-disc"></i>
+                    <span>Music Player</span>
+                </button>
+                <button class="nav-item" data-page="reports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Music Reports</span>
+                </button>
+                <button class="nav-item" data-page="about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About Project</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="user-meta">
+                        <div id="sidebarUsername" class="user-name">Music Lover</div>
+                        <div id="sidebarPersonality" class="user-role">The Pop Enthusiast</div>
+                    </div>
+                    <span class="status-dot" title="Connected to MySQL"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <!-- Sticky Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="globalSearchInput" type="text" placeholder="Search songs, artists, albums, moods...">
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div id="topGoalPill" class="pill-badge clickable" title="Click to configure daily listening goal">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span id="topGoalText">Goal: 0/15m</span>
+                    </div>
+                    <div id="topStreakPill" class="pill-badge accent-amber" title="Consecutive listening days">
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="topStreakText">0d streak</span>
+                    </div>
+                    <button id="surpriseMeBtn" class="btn btn-glow btn-sm">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Surprise Me</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Page Views -->
+            <main id="mainContent" class="main-content">
+                <!-- 1. HOME DASHBOARD -->
+                <section id="page-home" class="page-view active"></section>
+
+                <!-- 2. DISCOVER -->
+                <section id="page-discover" class="page-view"></section>
+
+                <!-- 3. MUSIC LIBRARY -->
+                <section id="page-library" class="page-view"></section>
+
+                <!-- 4. MY PLAYLISTS -->
+                <section id="page-playlists" class="page-view"></section>
+
+                <!-- 5. FAVOURITES -->
+                <section id="page-favourites" class="page-view"></section>
+
+                <!-- 6. RECENTLY PLAYED -->
+                <section id="page-recent" class="page-view"></section>
+
+                <!-- 7. MUSIC PLAYER -->
+                <section id="page-player" class="page-view"></section>
+
+                <!-- 8. MUSIC REPORTS -->
+                <section id="page-reports" class="page-view"></section>
+
+                <!-- 9. ABOUT PROJECT -->
+                <section id="page-about" class="page-view"></section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Persistent Bottom Music Player -->
+    <footer id="bottomPlayer" class="bottom-player">
+        <div class="player-track-info">
+            <img id="bpCover" src="/assets/covers/default-cover.svg" alt="Album Cover" class="bp-cover">
+            <div class="bp-meta">
+                <div id="bpTitle" class="bp-title">Select a track to play</div>
+                <div id="bpArtist" class="bp-artist">VibeVerse Audio Engine</div>
+            </div>
+            <button id="bpFavBtn" class="icon-btn" title="Toggle Favourite" aria-label="Toggle Favourite">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="player-controls-center">
+            <div class="player-buttons">
+                <button id="bpShuffleBtn" class="icon-btn" title="Shuffle Queue" aria-label="Shuffle">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button id="bpPrevBtn" class="icon-btn" title="Previous Song" aria-label="Previous">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="bpPlayPauseBtn" class="play-circle-btn" title="Play / Pause" aria-label="Play or Pause">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button id="bpNextBtn" class="icon-btn" title="Next Song" aria-label="Next">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button id="bpRepeatBtn" class="icon-btn" title="Repeat Mode: Off" aria-label="Repeat">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+            </div>
+            <div class="player-progress-row">
+                <span id="bpCurrentTime" class="time-label">0:00</span>
+                <input id="bpProgressBar" type="range" min="0" max="100" value="0" step="0.1" class="range-slider" aria-label="Seek audio">
+                <span id="bpDuration" class="time-label">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right-tools">
+            <button id="bpModeBadge" class="mode-pill" title="Switch Standard AudioPlayer / PremiumPlayer">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Premium Hi-Fi</span>
+            </button>
+            <div class="volume-control">
+                <button id="bpMuteBtn" class="icon-btn" title="Mute / Unmute" aria-label="Mute">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <input id="bpVolumeSlider" type="range" min="0" max="1" step="0.01" value="0.85" class="range-slider volume-slider" aria-label="Volume">
+            </div>
+            <button id="bpExpandBtn" class="icon-btn" title="Open Full Music Player" aria-label="Expand Player">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Audio Failure Banner -->
+    <div id="audioErrorBanner" class="audio-error-banner hidden">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="audioErrorMsg">Unable to load this audio stream.</span>
+        <button id="audioErrorSkipBtn" class="btn btn-sm btn-primary">Skip to Next</button>
+        <button id="audioErrorDismissBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Reusable Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button id="modalCloseBtn" class="icon-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="htmlAudio" preload="metadata"></audio>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/player.js"></script>
+    <script src="/js/library.js"></script>
+    <script src="/js/playlists.js"></script>
+    <script src="/js/reports.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
